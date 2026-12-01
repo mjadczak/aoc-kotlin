@@ -25,4 +25,9 @@ fun main() = aoc(2026, 1, grammar) {
     part1 { ids ->
         ids.groupingBy { it }.eachCount().entries.sortedByDescending { it.value }.take(3).map { it.key }.reduce { a, b -> a*b }
     }
+
+    part2 {
+            ids ->
+        ids.groupingBy { it }.eachCount().entries.sortedBy { it.value }.take(3).map { it.key }.reduce { a, b -> a*b }
+    }
 }
