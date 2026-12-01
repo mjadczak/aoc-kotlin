@@ -1,6 +1,6 @@
 plugins {
     application
-    kotlin("jvm") version "2.2.21"
+    kotlin("jvm") version "2.4.10"
 }
 
 group = "uk.co.mjdk"
@@ -11,16 +11,14 @@ repositories {
 }
 
 dependencies {
-    implementation("org.jetbrains.kotlinx:kotlinx-collections-immutable:0.4.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-collections-immutable:0.5.2")
     implementation("org.apache.commons:commons-math3:3.6.1")
     implementation("me.alllex.parsus:parsus:0.6.1") // TODO a year of unreleased changes on the github!
-    implementation("org.ojalgo:ojalgo:56.1.1")
+    implementation("org.ojalgo:ojalgo:58.0.0")
 }
 
 kotlin {
-    jvmToolchain {
-        languageVersion = JavaLanguageVersion.of(21)
-    }
+    jvmToolchain(25)
     compilerOptions {
         progressiveMode = true
     }
