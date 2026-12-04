@@ -56,14 +56,33 @@ val grammar = object : Grammar<List<Problem>>() {
     override val root: Parser<List<Problem>> = oneOrMore(problem)
 }
 
+fun minPeriod(problem: Problem): Int =
+    (1..problem.length).first { period ->
+        val verifier = BarcodeVerifier(problem.length, period)
+        problem.entries.all { entry -> verifier.tryAssign(entry.index, entry.colour) }
+    }
 
 fun main() = aoc(2026, 4, grammar) {
     part1 { barcodes ->
         barcodes.sumOf { problem ->
-            (1..problem.length).first { period ->
-                val verifier = BarcodeVerifier(problem.length, period)
-                problem.entries.all { entry -> verifier.tryAssign(entry.index, entry.colour) }
-            }
+            minPeriod(problem)
         }
+    }
+
+    part2 { barcodes ->
+        // could reparse, but ugh!
+        val barcode = run {
+            var offset = 0
+            val entries = mutableListOf<Problem.Entry>()
+            barcodes.forEach { problem ->
+                problem.entries.forEach { entry ->
+                    entries.add(entry.copy(index = entry.index + offset))
+                }
+                offset += problem.length
+            }
+            Problem(offset, entries)
+        }
+
+        minPeriod(barcode)
     }
 }
