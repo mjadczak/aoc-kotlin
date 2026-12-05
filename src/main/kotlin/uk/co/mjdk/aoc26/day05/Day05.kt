@@ -112,6 +112,9 @@ fun <T> List<T>.tuplesOfUpTo(length: Int): Sequence<Sequence<T>> =
         .take(length + 1)
         .flatten()
 
+val Long.isValid: Boolean
+    get() = this < 10_000
+
 fun main() = aoc(2026, 5, grammar) {
     example("[9] [*9] [/2] [1->9] [oct] [bksp]")
 
@@ -120,6 +123,24 @@ fun main() = aoc(2026, 5, grammar) {
         operations.tuplesOfUpTo(3).forEach { operations ->
             val result = operations.fold(0L) { display, op -> op.apply(display) }
             seen += result
+        }
+        seen.sum()
+    }
+
+    part2 { operations ->
+        val seen = mutableSetOf(0L)
+        val frontier = mutableSetOf(0L)
+        while (frontier.isNotEmpty()) {
+            val thisRound = frontier.toList()
+            frontier.clear()
+            operations.forEach { op ->
+                thisRound.forEach { start ->
+                    val res = op.apply(start)
+                    if (res.isValid && seen.add(res)) {
+                        frontier.add(res)
+                    }
+                }
+            }
         }
         seen.sum()
     }
