@@ -2,8 +2,10 @@ package uk.co.mjdk.aoc23.day24
 
 import org.apache.commons.math3.linear.Array2DRowRealMatrix
 import org.apache.commons.math3.linear.ArrayRealVector
+import org.apache.commons.math3.linear.LUDecomposition
 import org.apache.commons.math3.linear.MatrixUtils
 import uk.co.mjdk.aoc.aoc
+import kotlin.math.roundToLong
 import kotlin.math.sqrt
 
 
@@ -169,16 +171,11 @@ fun main() = aoc(2023, 24, { it.lines().map(Hailstone::parse) }) {
         M.setSubMatrix(p1.crossMatrix().subtract(p0.crossMatrix()).data, 0, 3)
         M.setSubMatrix(p2.crossMatrix().subtract(p0.crossMatrix()).data, 3, 3)
 
-        val inv = MatrixUtils.inverse(M)
-        val res = inv.operate(rhs)
+        val res = LUDecomposition(M).solver.solve(rhs)
 
         println("pos: ${res.getSubVector(0, 3)}")
         println("vel: ${res.getSubVector(3, 3)}")
 
-        res.getSubVector(0, 3).toArray().sumOf { it.toLong() }
-
-
-        // This solution has a bug. I ended up doing some manual tweakery to get the answer and might revisit this later
-        // I think the bug is just in the precision of the operations, as I end up with an answer which is 3 off the correct one.
+        res.getSubVector(0, 3).toArray().sumOf { it.roundToLong() }
     }
 }
